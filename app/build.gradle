@@ -1,0 +1,48 @@
+plugins {
+    id 'com.android.application'
+}
+
+// API keys stay out of Git: see "Keys" in the README.
+def keys = new Properties()
+def keyFile = rootProject.file('local.properties')
+if (keyFile.exists()) keyFile.withInputStream { keys.load(it) }
+
+android {
+    namespace 'io.github.codebrauer.tvsearch'
+    compileSdk 34
+
+    defaultConfig {
+        applicationId 'io.github.codebrauer.tvsearch'
+        minSdk 26
+        targetSdk 34
+        versionCode 1
+        versionName '0.1'
+        buildConfigField 'String', 'TMDB_TOKEN', "\"${keys.getProperty('tmdb.token', '')}\""
+        buildConfigField 'String', 'OMDB_KEY', "\"${keys.getProperty('omdb.key', '')}\""
+    }
+
+    buildFeatures {
+        buildConfig true
+    }
+
+    buildTypes {
+        release {
+            minifyEnabled true
+            shrinkResources true
+            proguardFiles getDefaultProguardFile('proguard-android-optimize.txt')
+            // Sideloaded over ADB: signed with the debug key.
+            signingConfig signingConfigs.debug
+        }
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+}
+
+dependencies {
+    testImplementation 'junit:junit:4.13.2'
+    // android.jar only has stubs of org.json, so JVM tests need the real classes.
+    testImplementation 'org.json:json:20240303'
+}
