@@ -1,0 +1,91 @@
+# TV Search
+
+A search across the streaming apps on an Android TV. Type part of a name, pick a film or series, and open it in an
+installed app that includes it at no extra cost. Any text can also be searched directly in the apps that accept a
+search link. Made for the [CleanYourTV](https://github.com/Gathin23/cleanyourtv) launcher.
+
+![Search results for “dune” on a TV](screenshot.jpg)
+
+- **Matches** come with poster, years, genre, runtime or seasons, and the scores of TMDB, IMDb and Rotten Tomatoes, as
+  far as they are known.
+- **Included in** lists installed apps only. Rent, buy and add-on channel offers are left out. It knows the service,
+  not your account: an app without an active subscription is listed too.
+- **Search for “…” in** opens the search page of an app with the text filled in. Apps that include the title are not
+  repeated there. The first card in the row does this for exactly what you typed.
+
+## On the home screen
+
+- **Button in the top bar:** add the package to `top_bar_apps` in the theme's `config.json` and push the theme with the
+  launcher's `tools/theme.sh`. The button sits next to Inputs, network and Settings, and the app leaves the grid.
+
+  ```json
+  "top_bar_apps": ["io.github.codebrauer.tvsearch"]
+  ```
+
+- **Card in the grid:** without that setting the launcher asks once whether to show the module card.
+
+## Apps
+
+| App | From “Included in” | Opens a search |
+|---|---|---|
+| Disney+ | the title, otherwise its search | yes |
+| Prime Video, WOW | its search | yes |
+| ARD Mediathek | its search | yes |
+| SmartTube, YouTube | – | yes |
+| Netflix | the title, otherwise the start page | – |
+| HBO Max, Apple TV | the title, not confirmed on a TV yet; otherwise the start page | – |
+| ZDF, ARTE, Joyn, Paramount+ | the start page | – |
+
+Links checked on a Sony BRAVIA with Android TV 10. To add an app, add it to `StreamingApp.java` and its package to
+`<queries>` in the manifest.
+
+## Data sources
+
+| Source | What for | When |
+|---|---|---|
+| [TMDB](https://www.themoviedb.org) | titles, posters, rating, availability | while typing |
+| [OMDb](https://www.omdbapi.com) | IMDb and Rotten Tomatoes scores | for the selected title |
+| [Wikidata](https://www.wikidata.org) | the id a streaming service uses for the title | when a title is opened |
+
+This product uses the TMDB API but is not endorsed or certified by TMDB. Its availability data comes from JustWatch.
+TMDB is free for non-commercial use only.
+
+Country and language follow the TV's language setting. TMDB does not correct typing errors, and not every title has its
+service id in Wikidata.
+
+## Keys
+
+Both keys are free. Put them in `local.properties`, which Git ignores:
+
+```properties
+tmdb.token=<API read access token from themoviedb.org/settings/api>
+omdb.key=<key from omdbapi.com/apikey.aspx>
+```
+
+Without the OMDb key the app works, but shows no IMDb and Rotten Tomatoes scores. The keys end up readable in the APK,
+so only share the source, not an APK built with your keys.
+
+## Permissions
+
+| Permission | Why |
+|---|---|
+| `INTERNET` | The data sources above. |
+
+What is sent: the text you type to TMDB, the selected title to OMDb and an opened title to Wikidata. No telemetry, no
+background service, nothing is stored.
+
+## Build and install
+
+JDK 17 and Android SDK 34, with the [keys](#keys) in place:
+
+```bash
+./gradlew testDebugUnitTest lintDebug assembleRelease
+adb connect <tv ip>:5555
+adb install -r app/build/outputs/apk/release/app-release.apk
+```
+
+To remove it: `adb uninstall io.github.codebrauer.tvsearch`.
+
+## Trademarks
+
+The TMDB logo, posters, app names and trademarks belong to their owners.
