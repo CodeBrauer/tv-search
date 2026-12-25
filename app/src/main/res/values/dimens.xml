@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- TV overscan-safe margins. -->
+    <dimen name="screen_horizontal">48dp</dimen>
+    <dimen name="screen_vertical">27dp</dimen>
+    <dimen name="gap">12dp</dimen>
+    <dimen name="card_width">112dp</dimen>
+    <dimen name="card_height">166dp</dimen>
+    <!-- Room for the focused card to grow without being cut off. -->
+    <dimen name="card_row_padding">10dp</dimen>
+</resources>

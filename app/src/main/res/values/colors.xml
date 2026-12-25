@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="background">#FF0E1116</color>
+    <color name="surface">#FF1D222B</color>
+    <color name="text">#FFF3F4F6</color>
+    <color name="text_muted">#FFA9B0BC</color>
+    <color name="text_faint">#FF7F8794</color>
+    <color name="text_on_focus">#FF0E1116</color>
+    <color name="outline">#FF3A424F</color>
+    <color name="score_tmdb">#FF5CC8DE</color>
+    <color name="score_imdb">#FFF5C518</color>
+    <color name="score_tomatoes">#FFFF6B52</color>
+    <color name="accent">#FFF2B84B</color>
+</resources>

@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Suche</string>
+    <string name="hint">Film, Serie oder Video</string>
+    <string name="source">Daten: TMDB, JustWatch, OMDb, Wikidata</string>
+    <!-- Short lines: the TV's on-screen keyboard covers the middle of the screen. -->
+    <string name="notice">Dieses Produkt nutzt die TMDB-API,\nwird aber von TMDB weder\nunterstützt noch zertifiziert.\nVerfügbarkeit: JustWatch\nBewertungen: OMDb\nTitel-Links: Wikidata</string>
+    <string name="film">Film</string>
+    <string name="series">Serie</string>
+    <string name="years">%1$s–%2$s</string>
+    <string name="years_running">%1$s–heute</string>
+    <string name="minutes">%1$d min</string>
+    <string name="hours">%1$d h %2$d min</string>
+    <plurals name="seasons">
+        <item quantity="one">%1$d Staffel</item>
+        <item quantity="other">%1$d Staffeln</item>
+    </plurals>
+    <string name="tmdb">TMDB %1$.1f</string>
+    <string name="imdb">IMDb %1$.1f</string>
+    <string name="tomatoes">%1$d %%</string>
+    <string name="tomatoes_spoken">Rotten Tomatoes %1$d %%</string>
+    <string name="watch_in">Enthalten bei</string>
+    <string name="not_included">In keiner deiner installierten Apps enthalten</string>
+    <string name="search_in">„%1$s“ suchen in</string>
+    <string name="search_text">„%1$s“ suchen</string>
+    <string name="searching">Suche läuft …</string>
+    <string name="no_results">Kein Film und keine Serie gefunden</string>
+    <string name="offline">Titelsuche nicht erreichbar. Prüfe die Internetverbindung des Fernsehers.</string>
+    <string name="bad_key">Der TMDB-Key fehlt oder ist ungültig. Siehe „Keys“ in der README.</string>
+    <string name="cannot_open">%1$s lässt sich nicht öffnen</string>
+</resources>
