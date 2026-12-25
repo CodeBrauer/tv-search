@@ -86,6 +86,8 @@ adb install -r app/build/outputs/apk/release/app-release.apk
 
 To remove it: `adb uninstall io.github.codebrauer.tvsearch`.
 
-## Trademarks
+## License
 
-The TMDB logo, posters, app names and trademarks belong to their owners.
+Copyright (C) 2026 Gabriel Wanzek. Released under the [GNU General Public License v3.0](LICENSE).
+
+The TMDB logo, posters, app names and trademarks belong to their owners and are not covered by it.
