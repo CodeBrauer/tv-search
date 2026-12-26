@@ -16,7 +16,7 @@ android {
         minSdk 26
         targetSdk 34
         versionCode 1
-        versionName '0.1'
+        versionName '0.1.0'
         buildConfigField 'String', 'TMDB_TOKEN', "\"${keys.getProperty('tmdb.token', '')}\""
         buildConfigField 'String', 'OMDB_KEY', "\"${keys.getProperty('omdb.key', '')}\""
     }
