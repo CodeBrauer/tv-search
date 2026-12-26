@@ -4,7 +4,7 @@
     <string name="hint">Film, Serie oder Video</string>
     <string name="source">Daten: TMDB, JustWatch, OMDb, Wikidata</string>
     <!-- Short lines: the TV's on-screen keyboard covers the middle of the screen. -->
-    <string name="notice">Dieses Produkt nutzt die TMDB-API,\nwird aber von TMDB weder\nunterstützt noch zertifiziert.\nVerfügbarkeit: JustWatch\nBewertungen: OMDb\nTitel-Links: Wikidata</string>
+    <string name="notice">Dieses Produkt nutzt die TMDB-API,\nwird aber von TMDB weder\nunterstützt noch zertifiziert.\nVerfügbarkeit: JustWatch\nBewertungen: OMDb\nTitel-Links: Wikidata, ARTE</string>
     <string name="film">Film</string>
     <string name="series">Serie</string>
     <string name="years">%1$s–%2$s</string>

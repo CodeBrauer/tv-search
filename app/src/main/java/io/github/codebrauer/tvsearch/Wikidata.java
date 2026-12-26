@@ -16,6 +16,7 @@ final class Wikidata {
 
     /** The address to open for a title in an app, or null for the app itself. Blocks: call it off the main thread. */
     static String link(StreamingApp app, Title title) throws IOException {
+        if (app == StreamingApp.ARTE) return Arte.titlePage(title.name());
         String property = app.wikidataProperty(title.isShow());
         String page = null;
         if (property != null && title.wikidataId() != null) {

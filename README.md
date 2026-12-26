@@ -39,6 +39,8 @@ Taken in the Android TV emulator, with placeholders for the streaming apps. [On 
 | ARD Mediathek | its search | yes |
 | SmartTube, YouTube | – | yes |
 | Netflix | the title, otherwise the start page | – |
+| ARTE | the title, otherwise the start page | its best match |
+| Joyn | its empty search | – |
 | ZDF | the start page | – |
 
 These links are checked on a Sony BRAVIA with Android TV 10. The ones below come from other projects or the apps' own
@@ -50,7 +52,7 @@ link lists and are not confirmed yet. An app that does not know its link opens o
 | Paramount+, Hulu, Tubi, Globoplay | its search | yes |
 | Crunchyroll | the title, otherwise the start page | – |
 | Apple TV | the title, otherwise its empty search | – |
-| ARTE, Joyn, Plex, RTL+, Sony LIV | its empty search | – |
+| Plex, RTL+, Sony LIV | its empty search | – |
 | Stremio | – | yes |
 | Peacock, Pluto TV, MUBI, CANAL+, Viaplay, JioHotstar, Stan | the start page | – |
 
@@ -63,6 +65,7 @@ To add an app, add it to `StreamingApp.java` and its package to `<queries>` in t
 | [TMDB](https://www.themoviedb.org) | titles, posters, rating, availability | while typing |
 | [OMDb](https://www.omdbapi.com) | IMDb and Rotten Tomatoes scores | for the selected title |
 | [Wikidata](https://www.wikidata.org) | the id a streaming service uses for the title | when a title is opened |
+| [ARTE](https://www.arte.tv) | the address of a title's page, from the undocumented search of its website | when ARTE is opened |
 
 This product uses the TMDB API but is not endorsed or certified by TMDB. Its availability data comes from JustWatch.
 TMDB is free for non-commercial use only.

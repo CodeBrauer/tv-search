@@ -84,20 +84,20 @@ enum StreamingApp {
         this.packages = List.of(packages);
     }
 
+    /** ARTE has no working search link, but {@link Arte} finds a page to open. */
     boolean canSearch() {
-        return searchPrefix != null;
+        return searchPrefix != null || this == ARTE;
     }
 
     /** Null when the app has no known search link. */
     String searchUrl(String text) {
-        return canSearch() ? searchPrefix + Http.encode(searchValue(text)) : null;
+        return searchPrefix != null ? searchPrefix + Http.encode(searchValue(text)) : null;
     }
 
     /** The address of the app's empty search, for apps that take no text with it. Otherwise null. */
     String searchScreen() {
         return switch (this) {
             case APPLE_TV -> "https://tv.apple.com/search";
-            case ARTE -> "arte://search";
             case JOYN -> "https://www.joyn.de/search";
             case PLEX -> "plex://search";
             case RTL_PLUS -> "https://plus.rtl.de/suche";

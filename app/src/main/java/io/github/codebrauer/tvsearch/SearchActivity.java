@@ -58,7 +58,7 @@ public final class SearchActivity extends Activity {
     /** The title whose details are on screen, or null. */
     private Title shown;
     /** The title being opened, until its app starts or the user leaves. */
-    private Title opening;
+    private Object opening;
 
     private EditText field;
     private HorizontalScrollView cardsScroll;
@@ -325,12 +325,29 @@ public final class SearchActivity extends Activity {
     }
 
     private void openTitle(StreamingApp app, Title selected) {
+        openFound(app, selected, app.searchUrl(selected.name()), () -> Wikidata.link(app, selected));
+    }
+
+    private void openSearch(StreamingApp app, String text) {
+        if (app == StreamingApp.ARTE) {
+            openFound(app, text, null, () -> Arte.bestMatch(text));
+        } else {
+            open(app, app.searchUrl(text));
+        }
+    }
+
+    private interface Lookup {
+        String link() throws IOException;
+    }
+
+    /** {@code fallback} is opened when the lookup fails. A second press on the same {@code selected} is ignored. */
+    private void openFound(StreamingApp app, Object selected, String fallback, Lookup lookup) {
         if (opening == selected) return;
         opening = selected;
         lookups.execute(() -> {
-            String url = app.searchUrl(selected.name());
+            String url = fallback;
             try {
-                url = Wikidata.link(app, selected);
+                url = lookup.link();
             } catch (IOException e) {
                 Log.w(TAG, "No title link", e);
             }
@@ -369,7 +386,7 @@ public final class SearchActivity extends Activity {
         searchApps.removeAllViews();
         for (StreamingApp app : apps.all()) {
             if (!app.canSearch() || included.contains(app)) continue;
-            View chip = addApp(searchApps, app, () -> open(app, app.searchUrl(text)));
+            View chip = addApp(searchApps, app, () -> openSearch(app, text));
             if (watchApps.getChildCount() == 0) chip.setNextFocusUpId(card.getId());
         }
         keepFocusInRow(searchApps);
