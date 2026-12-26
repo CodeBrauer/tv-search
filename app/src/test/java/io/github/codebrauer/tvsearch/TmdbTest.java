@@ -80,6 +80,8 @@ public class TmdbTest {
     public void knowsTheNumbersOfOtherCountries() throws JSONException {
         assertEquals("Prime Video in the Netherlands", EnumSet.of(StreamingApp.PRIME_VIDEO),
                 Tmdb.title(FILM, film("{\"flatrate\": [{\"provider_id\": 119}]}"), "DE", ALL).apps());
+        assertEquals("Paramount+ in the USA", EnumSet.of(StreamingApp.PARAMOUNT_PLUS_US),
+                Tmdb.title(FILM, film("{\"flatrate\": [{\"provider_id\": 2616}]}"), "DE", ALL).apps());
     }
 
     @Test

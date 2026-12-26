@@ -33,11 +33,22 @@ search link. Made for the [CleanYourTV](https://github.com/Gathin23/cleanyourtv)
 | ARD Mediathek | its search | yes |
 | SmartTube, YouTube | – | yes |
 | Netflix | the title, otherwise the start page | – |
-| HBO Max, Apple TV | the title, not confirmed on a TV yet; otherwise the start page | – |
-| ZDF, ARTE, Joyn, Paramount+ | the start page | – |
+| ZDF | the start page | – |
 
-Links checked on a Sony BRAVIA with Android TV 10. To add an app, add it to `StreamingApp.java` and its package to
-`<queries>` in the manifest.
+These links are checked on a Sony BRAVIA with Android TV 10. The ones below come from other projects or the apps' own
+link lists and are not confirmed yet. An app that does not know its link opens on the start page.
+
+| App | From “Included in” | Opens a search |
+|---|---|---|
+| HBO Max | the title, otherwise its search | yes |
+| Paramount+, Hulu, Tubi, Globoplay | its search | yes |
+| Crunchyroll | the title, otherwise the start page | – |
+| Apple TV | the title, otherwise its empty search | – |
+| ARTE, Joyn, Plex, RTL+, Sony LIV | its empty search | – |
+| Stremio | – | yes |
+| Peacock, Pluto TV, MUBI, CANAL+, Viaplay, JioHotstar, Stan | the start page | – |
+
+To add an app, add it to `StreamingApp.java` and its package to `<queries>` in the manifest.
 
 ## Data sources
 

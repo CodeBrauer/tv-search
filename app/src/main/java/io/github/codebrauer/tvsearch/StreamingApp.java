@@ -23,22 +23,42 @@ enum StreamingApp {
     HBO_MAX("HBO Max", Set.of(1899),
             new TitlePage("P8298", "P8298", "(show|movie)/[0-9a-f-]{36}", "https://play.hbomax.com/",
                     "https://play.hbomax.com/"),
-            null, "com.wbd.stream"),
+            "https://play.hbomax.com/search/result?q=", "com.wbd.stream"),
     WOW("WOW", Set.of(30), null, "https://www.wowtv.de/deeplink?deeplinkData=", "de.sky.online") {
         @Override
         String searchValue(String text) {
             return "{\"search\":" + JSONObject.quote(text) + "}";
         }
     },
-    PARAMOUNT_PLUS("Paramount+", Set.of(531), null, null, "com.cbs.ca"),
+    PARAMOUNT_PLUS("Paramount+", Set.of(531, 2303, 2304), null, "pplusintl://www.paramountplus.com/search?q=",
+            "com.cbs.ca"),
+    PARAMOUNT_PLUS_US("Paramount+", Set.of(531, 2303, 2616), null, "pplus://www.paramountplus.com/search?q=",
+            "com.cbs.ott"),
     APPLE_TV("Apple TV", Set.of(350),
             new TitlePage("P9586", "P9751", "umc\\.cmc\\.[0-9a-z]+", "https://tv.apple.com/movie/",
                     "https://tv.apple.com/show/"),
             null, "com.apple.atve.sony.appletv", "com.apple.atve.androidtv.appletv"),
+    HULU("Hulu", Set.of(15), null, "hulu://hulu.com/search?query=", "com.hulu.livingroomplus"),
+    PEACOCK("Peacock", Set.of(386, 387), null, null, "com.peacocktv.peacockandroid"),
+    CRUNCHYROLL("Crunchyroll", Set.of(283),
+            new TitlePage("P11330", "P11330", "[0-9A-Z]+", "crunchyroll://series/", "crunchyroll://series/"),
+            null, "com.crunchyroll.crunchyroid"),
+    TUBI("Tubi", Set.of(73), null, "https://tubitv.com/search/", "com.tubitv", "com.tubitv.ott"),
+    PLUTO_TV("Pluto TV", Set.of(300), null, null, "tv.pluto.android"),
+    PLEX("Plex", Set.of(538), null, null, "com.plexapp.android"),
+    MUBI("MUBI", Set.of(11), null, null, "com.mubi"),
+    CANAL_PLUS("CANAL+", Set.of(381, 2101), null, null, "com.canal.android.canal"),
+    VIAPLAY("Viaplay", Set.of(76), null, null, "com.viaplay.android"),
+    JIOHOTSTAR("JioHotstar", Set.of(2336), null, null, "in.startv.hotstar"),
+    SONY_LIV("Sony LIV", Set.of(237), null, null, "com.sonyliv"),
+    GLOBOPLAY("Globoplay", Set.of(307), null, "https://globoplay.globo.com/busca/?q=", "com.globo.globotv"),
+    STAN("Stan", Set.of(21), null, null, "au.com.stan.and"),
+    RTL_PLUS("RTL+", Set.of(2750), null, null, "de.rtli.tvnow"),
     ARD("ARD Mediathek", Set.of(219), null, "https://www.ardmediathek.de/suche/", "de.swr.avp.ard.tv"),
     ZDF("ZDF", Set.of(537), null, null, "com.zdf.android.mediathek"),
     ARTE("ARTE", Set.of(234), null, null, "tv.arte.plus7"),
     JOYN("Joyn", Set.of(304), null, null, "de.prosiebensat1digital.seventv"),
+    STREMIO("Stremio", Set.of(), null, "stremio:///search?search=", "com.stremio.one"),
     SMARTTUBE("SmartTube", Set.of(), null, "https://www.youtube.com/results?search_query=", "org.smarttube.stable"),
     YOUTUBE("YouTube", Set.of(), null, "https://www.youtube.com/results?search_query=",
             "com.google.android.youtube.tv");
@@ -71,6 +91,19 @@ enum StreamingApp {
     /** Null when the app has no known search link. */
     String searchUrl(String text) {
         return canSearch() ? searchPrefix + Http.encode(searchValue(text)) : null;
+    }
+
+    /** The address of the app's empty search, for apps that take no text with it. Otherwise null. */
+    String searchScreen() {
+        return switch (this) {
+            case APPLE_TV -> "https://tv.apple.com/search";
+            case ARTE -> "arte://search";
+            case JOYN -> "https://www.joyn.de/search";
+            case PLEX -> "plex://search";
+            case RTL_PLUS -> "https://plus.rtl.de/suche";
+            case SONY_LIV -> "sony://search";
+            default -> null;
+        };
     }
 
     /** What the search link carries for a text: the text itself, unless the app wants it wrapped. */

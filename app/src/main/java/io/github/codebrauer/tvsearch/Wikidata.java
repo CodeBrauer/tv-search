@@ -22,7 +22,8 @@ final class Wikidata {
             String url = API + "&entity=" + Http.encode(title.wikidataId()) + "&property=" + property;
             page = app.titleUrl(title.isShow(), values(Http.getJson(url, null), property));
         }
-        return page != null ? page : app.searchUrl(title.name());
+        if (page != null) return page;
+        return app.canSearch() ? app.searchUrl(title.name()) : app.searchScreen();
     }
 
     static List<String> values(JSONObject json, String property) {
