@@ -4,7 +4,8 @@
     <uses-feature android:name="android.software.leanback" android:required="false" />
     <uses-feature android:name="android.hardware.touchscreen" android:required="false" />
 
-    <!-- TMDB: titles, availability, posters. OMDb: scores. Wikidata: title ids of the streaming services. -->
+    <!-- TMDB: titles, availability, posters. OMDb: scores. Wikidata: title ids of the streaming services. ARTE: its
+         title pages. -->
     <uses-permission android:name="android.permission.INTERNET" />
 
     <!-- Every package in StreamingApp, so Android 11 and newer let this app see and open them. -->

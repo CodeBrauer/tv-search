@@ -1,5 +1,7 @@
 # TV Search
 
+[![CI](https://github.com/CodeBrauer/tv-search/actions/workflows/ci.yml/badge.svg)](https://github.com/CodeBrauer/tv-search/actions/workflows/ci.yml)
+
 A search across the streaming apps on an Android TV. Type part of a name, pick a film or series, and open it in an
 installed app that includes it at no extra cost. Any text can also be searched directly in the apps that accept a
 search link. Made for the [CleanYourTV](https://github.com/Gathin23/cleanyourtv) launcher.
@@ -58,6 +60,21 @@ link lists and are not confirmed yet. An app that does not know its link opens o
 
 To add an app, add it to `StreamingApp.java` and its package to `<queries>` in the manifest.
 
+## How it works
+
+1. **While typing**, TMDB returns up to eight matches, and for each one the services that include it in the TV's country.
+2. **For the focused match**, that list is reduced to the apps on this TV.
+3. **When a title is opened**, Wikidata gives the id the service uses for it, and the app gets the address of the
+   title's page. Without an id, the app opens its search with the title, or its start page.
+
+Most TV apps do not document their links, so some of them look odd in the code:
+
+- **Netflix** drops a title link that comes without a `source`, and does not read it when the app is already running.
+  So the link is sent with `source=30`, and Netflix is started anew.
+- **ARTE** registers a search link, but shows an empty page for it. Title pages work, so the address of the page comes
+  from the search of ARTE's website.
+- **WOW** takes its search text wrapped in JSON.
+
 ## Data sources
 
 | Source | What for | When |
@@ -106,8 +123,17 @@ adb install -r app/build/outputs/apk/release/app-release.apk
 
 To remove it: `adb uninstall io.github.codebrauer.tvsearch`.
 
+## Problems and missing apps
+
+Please [open an issue](https://github.com/CodeBrauer/tv-search/issues). These details help most:
+
+- the TV and its Android version, the app and its version
+- the title or text you searched for, and what the app showed instead
+
+Reports about the unconfirmed apps are welcome too, also when a link works.
+
 ## License
 
-Copyright (C) 2026 Gabriel Wanzek. Released under the [GNU General Public License v3.0](LICENSE).
+Copyright (C) 2026 CodeBrauer. Released under the [GNU General Public License v3.0](LICENSE).
 
 The TMDB logo, posters, app names and trademarks belong to their owners and are not covered by it.
