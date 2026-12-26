@@ -47,7 +47,6 @@
             android:orientation="horizontal"
             android:clipChildren="false"
             android:clipToPadding="false"
-            android:minHeight="186dp"
             android:paddingTop="@dimen/card_row_padding"
             android:paddingBottom="@dimen/card_row_padding" />
     </HorizontalScrollView>

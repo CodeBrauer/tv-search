@@ -91,6 +91,9 @@ public final class SearchActivity extends Activity {
         // A scroll view makes itself focusable whatever its layout says, and the focus would vanish in an empty one.
         for (ViewGroup row : List.of(cards, watchApps, searchApps)) ((View) row.getParent()).setFocusable(false);
 
+        cards.setMinimumHeight(cardSize(R.dimen.card_height)
+                + 2 * getResources().getDimensionPixelSize(R.dimen.card_row_padding));
+
         Locale locale = Locale.getDefault();
         String country = locale.getCountry().isEmpty() ? DEFAULT_COUNTRY : locale.getCountry();
         tmdb = new Tmdb(BuildConfig.TMDB_TOKEN, locale.getLanguage(), country);
@@ -233,12 +236,20 @@ public final class SearchActivity extends Activity {
         if (moveOn) first.requestFocus();
     }
 
+    /** Posters give up the room that larger system text needs below them. */
+    private int cardSize(int dimen) {
+        float textScale = Math.max(1f, getResources().getConfiguration().fontScale);
+        return Math.round(getResources().getDimension(dimen) / textScale);
+    }
+
     private interface OnSelect {
         void select(View card);
     }
 
     private View addCard(String name, String posterUrl, OnSelect onSelect) {
         View card = getLayoutInflater().inflate(R.layout.item_card, cards, false);
+        card.getLayoutParams().width = cardSize(R.dimen.card_width);
+        card.getLayoutParams().height = cardSize(R.dimen.card_height);
         card.setId(View.generateViewId());
         card.setContentDescription(name);
         card.setClipToOutline(true);
