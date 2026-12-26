@@ -4,7 +4,13 @@ A search across the streaming apps on an Android TV. Type part of a name, pick a
 installed app that includes it at no extra cost. Any text can also be searched directly in the apps that accept a
 search link. Made for the [CleanYourTV](https://github.com/Gathin23/cleanyourtv) launcher.
 
-![Search results for “dune” on a TV](screenshot.jpg)
+![Search results for “star trek”](docs/results.jpg)
+
+| While typing | A film with its scores | Any text |
+|---|---|---|
+| ![Results for “stranger th” above the on-screen keyboard](docs/typing.jpg) | ![“Glass Onion”, included in Netflix](docs/film.jpg) | ![Apps to search for “dune trailer” in](docs/text.jpg) |
+
+Taken in the Android TV emulator, with placeholders for the streaming apps. [On a Sony BRAVIA, in German](screenshot.jpg).
 
 - **Matches** come with poster, years, genre, runtime or seasons, and the scores of TMDB, IMDb and Rotten Tomatoes, as
   far as they are known.
