@@ -2,6 +2,7 @@ package io.github.codebrauer.tvsearch;
 
 import android.app.Activity;
 import android.content.Intent;
+import android.icu.util.TimeZone;
 import android.os.Bundle;
 import android.os.Handler;
 import android.os.Looper;
@@ -95,8 +96,7 @@ public final class SearchActivity extends Activity {
                 + 2 * getResources().getDimensionPixelSize(R.dimen.card_row_padding));
 
         Locale locale = Locale.getDefault();
-        String country = locale.getCountry().isEmpty() ? DEFAULT_COUNTRY : locale.getCountry();
-        tmdb = new Tmdb(BuildConfig.TMDB_TOKEN, locale.getLanguage(), country);
+        tmdb = new Tmdb(BuildConfig.TMDB_TOKEN, Tmdb.language(locale), country(locale));
 
         field.addTextChangedListener(new TextWatcher() {
             @Override
@@ -155,6 +155,17 @@ public final class SearchActivity extends Activity {
         tmdb.close();
         posters.close();
         super.onDestroy();
+    }
+
+    /** Where the TV is. Its language setting often names another country, so that comes second. */
+    private static String country(Locale locale) {
+        String region = "";
+        try {
+            region = TimeZone.getRegion(TimeZone.getDefault().getID());
+        } catch (IllegalArgumentException e) {
+            Log.i(TAG, "The time zone belongs to no country", e);
+        }
+        return Tmdb.country(region, locale.getCountry(), DEFAULT_COUNTRY);
     }
 
     private String query() {

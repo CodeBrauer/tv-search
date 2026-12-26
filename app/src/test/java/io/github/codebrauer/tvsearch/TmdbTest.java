@@ -10,6 +10,7 @@ import org.junit.Test;
 
 import java.util.EnumSet;
 import java.util.List;
+import java.util.Locale;
 import java.util.Set;
 
 public class TmdbTest {
@@ -73,6 +74,29 @@ public class TmdbTest {
     public void listsAppWithTwoPlansOnce() throws JSONException {
         String offers = "{\"flatrate\": [{\"provider_id\": 9}, {\"provider_id\": 2100}]}";
         assertEquals(EnumSet.of(StreamingApp.PRIME_VIDEO), Tmdb.title(FILM, film(offers), "DE", ALL).apps());
+    }
+
+    @Test
+    public void knowsTheNumbersOfOtherCountries() throws JSONException {
+        assertEquals("Prime Video in the Netherlands", EnumSet.of(StreamingApp.PRIME_VIDEO),
+                Tmdb.title(FILM, film("{\"flatrate\": [{\"provider_id\": 119}]}"), "DE", ALL).apps());
+    }
+
+    @Test
+    public void namesLanguagesLikeTmdb() {
+        assertEquals("de-DE", Tmdb.language(Locale.GERMANY));
+        assertEquals("Hebrew, which Java calls iw", "he-IL", Tmdb.language(new Locale("iw", "IL")));
+        assertEquals("Indonesian, which Java calls in", "id-ID", Tmdb.language(new Locale("in", "ID")));
+        assertEquals("Script and units are left out", "zh-TW",
+                Tmdb.language(Locale.forLanguageTag("zh-Hant-TW-u-mu-celsius")));
+        assertEquals("A language without a country", "en", Tmdb.language(Locale.ENGLISH));
+    }
+
+    @Test
+    public void takesFirstCountryCode() {
+        assertEquals("The time zone wins over the language", "DE", Tmdb.country("DE", "US", "FR"));
+        assertEquals("001 is the whole world", "US", Tmdb.country("001", "US", "FR"));
+        assertEquals("Neither names a country", "FR", Tmdb.country("", "419", "FR"));
     }
 
     @Test

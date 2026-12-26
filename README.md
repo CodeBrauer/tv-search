@@ -50,8 +50,8 @@ Links checked on a Sony BRAVIA with Android TV 10. To add an app, add it to `Str
 This product uses the TMDB API but is not endorsed or certified by TMDB. Its availability data comes from JustWatch.
 TMDB is free for non-commercial use only.
 
-Country and language follow the TV's language setting. TMDB does not correct typing errors, and not every title has its
-service id in Wikidata.
+The language follows the TV's language setting, the country its time zone. The app itself is in
+English and German. TMDB does not correct typing errors, and not every title has its service id in Wikidata.
 
 ## Keys
 

@@ -9,6 +9,7 @@ import java.util.ArrayList;
 import java.util.EnumSet;
 import java.util.HashSet;
 import java.util.List;
+import java.util.Locale;
 import java.util.Set;
 import java.util.concurrent.ExecutionException;
 import java.util.concurrent.ExecutorService;
@@ -41,9 +42,22 @@ final class Tmdb {
         this.country = country;
     }
 
+    /** As TMDB knows it: "he" instead of Java's old "iw", and no script or other additions. */
+    static String language(Locale locale) {
+        return new Locale(locale.getLanguage(), locale.getCountry()).toLanguageTag();
+    }
+
+    /** The first candidate that is a country code. A time zone without a country has the region "001". */
+    static String country(String... candidates) {
+        for (String candidate : candidates) {
+            if (candidate.matches("[A-Z]{2}")) return candidate;
+        }
+        throw new IllegalArgumentException("No country code");
+    }
+
     /** Apps are limited to {@code installed}. Blocks: call it off the main thread. */
     List<Title> search(String query, Set<StreamingApp> installed) throws IOException, InterruptedException {
-        String locale = "language=" + language + "-" + country;
+        String locale = "language=" + language;
         List<Future<Title>> answers = new ArrayList<>();
         try {
             JSONObject found = Http.getJson(API + "search/multi?" + locale + "&query=" + Http.encode(query), token);

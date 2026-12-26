@@ -14,7 +14,7 @@ enum StreamingApp {
     NETFLIX("Netflix", Set.of(8, 1796),
             new TitlePage("P1874", "P1874", "[0-9]+", "https://www.netflix.com/title/", "https://www.netflix.com/title/"),
             null, "com.netflix.ninja"),
-    PRIME_VIDEO("Prime Video", Set.of(9, 2100), null, "https://app.primevideo.com/search?phrase=",
+    PRIME_VIDEO("Prime Video", Set.of(9, 119, 2100), null, "https://app.primevideo.com/search?phrase=",
             "com.amazon.amazonvideo.livingroom"),
     DISNEY_PLUS("Disney+", Set.of(337),
             new TitlePage("P13902", "P13902", "entity-[0-9a-f-]{36}", "https://www.disneyplus.com/browse/",
@@ -49,7 +49,7 @@ enum StreamingApp {
     }
 
     final String label;
-    /** The ids TMDB uses for this service, with its ad-supported plan where that is a separate entry. */
+    /** All ids TMDB uses for this service: they differ by country and by plan. */
     final Set<Integer> tmdbProviders;
     final List<String> packages;
     private final TitlePage titlePage;
