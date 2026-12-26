@@ -91,8 +91,8 @@ so only share the source, not an APK built with your keys.
 |---|---|
 | `INTERNET` | The data sources above. |
 
-What is sent: the text you type to TMDB, the selected title to OMDb and an opened title to Wikidata. No telemetry, no
-background service, nothing is stored.
+What is sent: the text you type to TMDB, the selected title to OMDb and an opened title to Wikidata. ARTE gets the
+title or text only when you open ARTE. No telemetry, no background service, nothing is stored.
 
 ## Build and install
 
